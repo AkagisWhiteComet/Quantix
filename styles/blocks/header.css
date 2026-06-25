@@ -1,0 +1,265 @@
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    transition: all 0.4s ease;
+}
+
+.navbar.scrolled {
+    background: rgba(30, 30, 36, 0.8);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.navbar .container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 0 20px; /* Защита от прилипания контента к краям экрана */
+    box-sizing: border-box;
+}
+
+.nav-brand {
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-icon {
+    width: 30px;
+    height: 30px;
+    background: var(--accent);
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    font-weight: 800;
+    color: #fff;
+    box-shadow: 0 0 24px var(--accent-glow);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.3s;
+    letter-spacing: -0.01em;
+}
+
+.nav-links a:hover { color: var(--text-primary); }
+
+.nav-mobile-actions {
+    display: none;
+}
+
+.nav-actions { display: flex; align-items: center; gap: 10px; }
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    transition: all 0.3s ease;
+    letter-spacing: -0.01em;
+}
+
+.btn-ghost { background: transparent; color: var(--text-secondary); }
+.btn-ghost:hover { color: var(--text-primary); }
+
+.btn-primary {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 24px var(--accent-glow),
+                0 1px 0 rgba(255,255,255,0.1) inset;
+}
+
+.btn-primary:hover {
+    background: #FF8585;
+    box-shadow: 0 0 36px var(--accent-glow),
+                0 1px 0 rgba(255,255,255,0.15) inset;
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-primary);
+    border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+    background: rgba(255,255,255,0.08);
+    border-color: rgba(255,255,255,0.1);
+}
+
+.btn-lg { padding: 14px 32px; font-size: 14.5px; }
+
+.btn-primary .btn-arrow { transition: transform 0.3s; }
+.btn-primary:hover .btn-arrow { transform: translateX(3px); }
+
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    z-index: 1001;
+    width: 28px;
+    height: 28px;
+}
+
+.nav-toggle span {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--text-primary, #fff); /* Белый фолбек, если переменная не сработает */
+    border-radius: 2px;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+}
+
+/* Идеально выверенное скрещивание линий бургера */
+.nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* Скрываем чекбокс, чтобы он не маячил */
+.nav-toggle-check {
+    display: none;
+}
+
+/* На мобилках при включенном чекбоксе меняем состояние nav-links */
+@media (max-width: 768px) {
+    /* Если чекбокс нажат, находим соседний nav-links и показываем его */
+    .nav-toggle-check:checked ~ .nav-links {
+        display: flex !important; /* Или твоё свойство отображения */
+        right: 0; 
+    }
+
+    /* Анимация бургера в крестик при включении */
+    .nav-toggle-check:checked + .nav-toggle span:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .nav-toggle-check:checked + .nav-toggle span:nth-child(2) {
+        opacity: 0;
+    }
+    .nav-toggle-check:checked + .nav-toggle span:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+
+/* ==========================================================================
+   АДАПТИВНОСТЬ ШАПКИ (HEADER)
+   ========================================================================== */
+
+/* ===== 1. НОУТБУКИ (до 1200px) ===== */
+@media (max-width: 1200px) {
+    .navbar { padding: 16px 0; }
+    .nav-links { gap: 20px; }
+}
+
+/* ===== 2. ГОРИЗОНТАЛЬНЫЕ ПЛАНШЕТЫ (до 992px) ===== */
+@media (max-width: 992px) {
+    .navbar { padding: 12px 0; }
+    
+    .nav-brand { font-size: 17px; gap: 8px; }
+    .brand-icon { width: 26px; height: 26px; font-size: 13px; }
+    
+    .nav-links { gap: 14px; }
+    .nav-links a { font-size: 12.5px; }
+    
+    .nav-actions { gap: 8px; }
+    .btn { padding: 8px 16px; font-size: 12.5px; }
+}
+
+/* ===== 3. ПЛАНШЕТЫ И ТЕЛЕФОНЫ (до 768px) — Бургер-режим ===== */
+@media (max-width: 768px) {
+    .nav-toggle { display: flex !important; }
+    .nav-actions { display: none !important; }
+    
+    .nav-links {
+        position: fixed;
+        top: 0;
+        right: -100%; 
+        width: min(320px, 85%);
+        height: 100dvh;
+        background: rgba(18, 18, 24, 0.98);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        padding: 90px 32px 40px;
+        gap: 0;
+        border-left: 1px solid var(--border-subtle);
+        transition: right 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        overflow-y: auto;
+        z-index: 999;
+        visibility: hidden; /* Ссылки недоступны для фокуса, пока меню закрыто */
+    }
+
+    .nav-links.open { 
+        right: 0; 
+        visibility: visible;
+    }
+    
+    .nav-links li { width: 100%; }
+    
+    .nav-links > li > a {
+        display: block;
+        padding: 16px 0;
+        font-size: 16px;
+        color: var(--text-primary, #fff);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .nav-mobile-actions {
+        display: flex !important;
+        flex-direction: column;
+        gap: 12px;
+        padding-top: 24px;
+        width: 100%;
+    }
+    
+    .nav-links .nav-mobile-actions a.btn {
+        display: inline-flex;
+        width: 100%;
+        justify-content: center;
+        border-bottom: none; 
+        padding: 12px 20px;
+        font-size: 14.5px;
+    }
+}
+
+/* ===== 4. СМАРТФОНЫ (до 480px) ===== */
+@media (max-width: 480px) {
+    .nav-brand { font-size: 16px; }
+    .brand-icon { width: 24px; height: 24px; font-size: 12px; }
+}
+/* Лишняя скобка в самом конце успешно удалена! */

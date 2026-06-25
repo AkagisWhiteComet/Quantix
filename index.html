@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantix | Аналитика на базе ИИ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="styles/main.css">
+    <script src="scripts/script.js" defer></script>
+    <script src="scripts/db.js" defer></script>
+    <script src="scripts/modal.js" defer></script>
+</head>
+<body>
+    <header class="header">
+        <nav class="navbar" id="navbar">
+            <div class="container">
+                <a href="#" class="nav-brand">
+                    <span class="brand-icon">Q</span> Quantix
+                </a>
+
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">
+                    <span></span><span></span><span></span>
+                </button>
+
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#features">Возможности</a></li>
+                    <li><a href="#pricing">Тарифы</a></li>
+                    <li><a href="about.html">О нас</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn btn-primary open-demo-btn" id="openDemo">Пробный период</button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main">
+        <section class="hero">
+            <div class="hero-inner container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span class="badge-dot"></span>
+                        Версия 2.0 уже доступна
+                    </div>
+                    <h1>Аналитика,<br><span class="gradient-text">меняющая метрики</span></h1>
+                    <p class="hero-desc">Ускоряйте выпуск продукта с аналитикой в реальном времени, воспроизведением сессий и feature flags — единая платформа для инженерных команд.</p>
+                    <div class="hero-cta">
+                        <button class="btn btn-primary btn-lg open-demo-btn">Попробовать бесплатно</button>
+
+                        <a href="#features" class="btn btn-secondary btn-lg">Изучить возможности</a>
+                    </div>
+                    <div class="trusted-row">
+                        <p class="trusted-label">Нам доверяют 2400+ команд</p>
+                        <div class="trusted-logos">
+                            <span class="trusted-logo"><span class="t-icon"></span> Vercel</span>
+                            <span class="trusted-logo"><span class="t-icon"></span> Linear</span>
+                            <span class="trusted-logo"><span class="t-icon"></span> Raycast</span>
+                            <span class="trusted-logo"><span class="t-icon"></span> Resend</span>
+                            <span class="trusted-logo"><span class="t-icon"></span> Supabase</span>
+                        </div>
+                    </div>
+                </div>
+            
+                <div class="hero-mockup">
+                    <div class="mockup-window">
+                        <div class="mockup-toolbar">
+                            <span class="mockup-dot"></span><span class="mockup-dot"></span><span class="mockup-dot"></span>
+                        </div>
+                        <div class="mockup-body">
+                            <div class="mockup-metric-row">
+                                <div class="mockup-metric">
+                                    <div class="mm-label">Просмотры</div>
+                                    <div class="mm-value">24.8K</div>
+                                    <div class="mm-change">+12.3%</div>
+                                </div>
+                                <div class="mockup-metric">
+                                    <div class="mm-label">Конверсия</div>
+                                    <div class="mm-value">1,847</div>
+                                    <div class="mm-change">+8.1%</div>
+                                </div>
+                                <div class="mockup-metric">
+                                    <div class="mm-label">Возвраты</div>
+                                    <div class="mm-value">32%</div>
+                                    <div class="mm-change">-4.2%</div>
+                                </div>
+                            </div>
+                            <div class="mockup-chart">
+                                <div class="mockup-chart-label">Трафик — за последние 30 дней</div>
+                                <div class="chart-line">
+                                    <svg viewBox="0 0 300 60" preserveAspectRatio="none">
+                                        <defs>
+                                            <linearGradient id="lineGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="rgba(255,107,107,0.25)"/>
+                                                <stop offset="100%" stop-color="rgba(255,107,107,0)"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M0 50 Q20 45 40 40 T80 30 T120 35 T160 20 T200 25 T240 15 T280 10 T300 5 V60 H0Z" fill="url(#lineGrad)"/>
+                                        <path d="M0 50 Q20 45 40 40 T80 30 T120 35 T160 20 T200 25 T240 15 T280 10 T300 5" fill="none" stroke="#FF6B6B" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section class="section features-section" id="features">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <p class="section-label">Возможности</p>
+                    <h2 class="section-title">Всё, что Вам нужно.<br>Ничего лишнего.</h2>
+                    <p class="section-desc">Полный набор для аналитики: 5 инструментов в одном решении.</p>
+                </div>
+            
+                <div class="feature-tabs fade-up" role="tablist">
+                    <button class="feature-tab active" data-tab="dashboard" role="tab">Дашборд</button>
+                    <button class="feature-tab" data-tab="funnels" role="tab">Воронки</button>
+                    <button class="feature-tab" data-tab="sdk" role="tab">SDK</button>
+                    <button class="feature-tab" data-tab="replay" role="tab">Сессии</button>
+                    <button class="feature-tab" data-tab="privacy" role="tab">Приватность</button>
+                </div>
+            
+                <div class="feature-panels">
+                    <!-- Panel 1: Dashboard -->
+                    <div class="feature-panel active" data-panel="dashboard">
+                        <div class="feature-text">
+                            <div class="feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12 A9 9 0 1 1 12 3"/><path d="M21 3v9h-9"/></svg>
+                            </div>
+                            <h3>Дашборд в реальном времени</h3>
+                            <p>Отслеживайте метрики вживую с задержкой меньше секунды. Кастомные виджеты, гибкая настройка блоков и мгновенный доступ для команды.</p>
+                            <ul class="feature-bullets">
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Задержка &lt; 1 мс</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Drag-and-drop виджеты</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Плановые отчёты по эл. почте</li>
+                            </ul>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="fv-toolbar"><span class="fv-dot"></span><span class="fv-dot"></span><span class="fv-dot"></span></div>
+                            <div class="fv-body">
+                                <div class="dash-metrics">
+                                    <div class="dash-metric">
+                                        <div class="dm-label">Активные пользователи</div>
+                                        <div class="dm-val">3,842</div>
+                                        <div class="dm-change up">+12.3%</div>
+                                    </div>
+                                    <div class="dash-metric">
+                                        <div class="dm-label">Конверсия</div>
+                                        <div class="dm-val">12.4%</div>
+                                        <div class="dm-change up">+2.1%</div>
+                                    </div>
+                                    <div class="dash-metric">
+                                        <div class="dm-label">Отток</div>
+                                        <div class="dm-val">1.8%</div>
+                                        <div class="dm-change down">-0.4%</div>
+                                    </div>
+                                </div>
+                                <div class="dash-chart-area">
+                                    <div class="dca-title">Выручка — за последние 7 дней</div>
+                                    <svg viewBox="0 0 400 80" preserveAspectRatio="none">
+                                        <defs>
+                                            <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+                                                <stop offset="0%" stop-color="rgba(255,107,107,0.2)"/>
+                                                <stop offset="100%" stop-color="rgba(255,107,107,0)"/>
+                                            </linearGradient>
+                                        </defs>
+                                        <path d="M0 60 C40 55 60 40 100 35 S160 30 200 20 S280 25 320 15 S380 10 400 5 V80 H0Z" fill="url(#areaGrad)"/>
+                                        <path d="M0 60 C40 55 60 40 100 35 S160 30 200 20 S280 25 320 15 S380 10 400 5" fill="none" stroke="#FF6B6B" stroke-width="2"/>
+                                        <circle cx="320" cy="15" r="4" fill="#FF6B6B" stroke="#1E1E24" stroke-width="2"/>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Panel 2: Funnels -->
+                    <div class="feature-panel" data-panel="funnels">
+                        <div class="feature-text">
+                            <div class="feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
+                            </div>
+                            <h3>Аналитика воронок продаж</h3>
+                            <p>Находите точки оттока пользователей и их причины. Создавайте воронки продаж за секунды и анализируйте сегменты.</p>
+                            <ul class="feature-bullets">
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Визуальный анализ падений</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Корреляция сегментов</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Историческая динамика</li>
+                            </ul>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="fv-toolbar"><span class="fv-dot"></span><span class="fv-dot"></span><span class="fv-dot"></span></div>
+                            <div class="fv-body">
+                                <div class="funnel-stages">
+                                    <div class="funnel-stage">
+                                        <div class="funnel-bar-wrap">
+                                            <div class="funnel-bar-label"><span>Лендинг</span><span>12,480</span></div>
+                                            <div class="funnel-track"><div class="funnel-fill" style="width:100%"></div></div>
+                                        </div>
+                                        <div class="funnel-drop">&mdash;</div>
+                                    </div>
+                                    <div class="funnel-stage">
+                                        <div class="funnel-bar-wrap">
+                                            <div class="funnel-bar-label"><span>Начата регистрация</span><span>8,736</span></div>
+                                            <div class="funnel-track"><div class="funnel-fill" style="width:70%"></div></div>
+                                        </div>
+                                        <div class="funnel-drop">-30%</div>
+                                    </div>
+                                    <div class="funnel-stage">
+                                        <div class="funnel-bar-wrap">
+                                            <div class="funnel-bar-label"><span>Эл. почта подтверждена</span><span>6,115</span></div>
+                                            <div class="funnel-track"><div class="funnel-fill amber" style="width:49%"></div></div>
+                                        </div>
+                                        <div class="funnel-drop">-30%</div>
+                                    </div>
+                                    <div class="funnel-stage">
+                                        <div class="funnel-bar-wrap">
+                                            <div class="funnel-bar-label"><span>Регистрация завершена</span><span>3,670</span></div>
+                                            <div class="funnel-track"><div class="funnel-fill amber" style="width:29%"></div></div>
+                                        </div>
+                                        <div class="funnel-drop">-40%</div>
+                                    </div>
+                                    <div class="funnel-stage">
+                                        <div class="funnel-bar-wrap">
+                                            <div class="funnel-bar-label"><span>Первая активность</span><span>2,569</span></div>
+                                            <div class="funnel-track"><div class="funnel-fill green" style="width:20.5%"></div></div>
+                                        </div>
+                                        <div class="funnel-drop">-30%</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Panel 3: SDK -->
+                    <div class="feature-panel" data-panel="sdk">
+                        <div class="feature-text">
+                            <div class="feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                            </div>
+                            <h3>Однострочный SDK</h3>
+                            <p>Подключение через script-tag или npm. Автоматический сбор просмотров, кликов и кастомных событий из коробки.</p>
+                            <ul class="feature-bullets">
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Менее 4Кб в сжатом формате</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Автосбор без настройки</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> API, ориентированный на TypeScript</li>
+                            </ul>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="fv-toolbar"><span class="fv-dot"></span><span class="fv-dot"></span><span class="fv-dot"></span></div>
+                            <div class="fv-body">
+                                <div class="code-block">
+                                    <span class="c-comment">// Установить: npm i @quantix/sdk</span><br><br>
+                                    <span class="c-key">import</span> { Quantix } <span class="c-key">from</span> <span class="c-str">'@quantix/sdk'</span><br><br>
+                                    <span class="c-key">const</span> qx = <span class="c-key">new</span> <span class="c-fn">Quantix</span>({<br>
+                                    &nbsp;&nbsp;apiKey: <span class="c-str">'qx_live_k8x2...'</span>,<br>
+                                    &nbsp;&nbsp;autocapture: <span class="c-key">true</span>,<br>
+                                    &nbsp;&nbsp;sessionReplay: <span class="c-key">true</span>,<br>
+                                    })<br><br>
+                                    <span class="c-comment">// Отслеживайте настраиваемые события</span><br>
+                                    qx.<span class="c-fn">track</span>(<span class="c-str">'checkout'</span>, {<br>
+                                    &nbsp;&nbsp;value: <span class="c-num">49.99</span>,<br>
+                                    &nbsp;&nbsp;plan: <span class="c-str">'pro'</span><br>
+                                    })
+                                </div>
+                                <div class="code-output">
+                                    <div class="co-label">Вывод</div>
+                                    <div class="co-result">
+                                        <span class="pulse-ring"></span>
+                                        Событие зарегистрировано за 8 мс — 200 OK
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Panel 4: Session Replay -->
+                    <div class="feature-panel" data-panel="replay">
+                        <div class="feature-text">
+                            <div class="feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+                            </div>
+                            <h3>Воспроизведение сессий</h3>
+                            <p>Смотрите глазами пользователей. Воспроизводите сессии с пиксельной точностью без влияния на производительность приложения.</p>
+                            <ul class="feature-bullets">
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Воспроизведение с точностью до пикселя</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Сбор данных журнала консоли</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Выявление проблемных кликов</li>
+                            </ul>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="fv-toolbar"><span class="fv-dot"></span><span class="fv-dot"></span><span class="fv-dot"></span></div>
+                            <div class="fv-body">
+                                <div class="replay-ui">
+                                    <div class="replay-header">
+                                        <span class="rh-left"><span class="live-dot"></span> Запись</span>
+                                        <span class="rh-time">03:33 / 05:12</span>
+                                    </div>
+                                    <div class="replay-viewport">
+                                        <div class="replay-page">
+                                            <div class="rp-nav"></div>
+                                            <div class="rp-hero-block"></div>
+                                            <div class="rp-hero-block"></div>
+                                            <div class="rp-hero-block"></div>
+                                            <span class="rp-btn-block"></span>
+                                            <div class="rp-grid">
+                                                <div class="rp-card"></div>
+                                                <div class="rp-card"></div>
+                                                <div class="rp-card"></div>
+                                            </div>
+                                        </div>
+                                        <div class="replay-cursor"></div>
+                                    </div>
+                                    <div class="replay-timeline">
+                                        <span class="rt-play">
+                                            <svg width="8" height="8" viewBox="0 0 24 24" fill="#fff"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                        </span>
+                                        <div class="rt-track"><div class="rt-progress"></div></div>
+                                    </div>
+                                </div>
+                                <div class="replay-events">
+                                    <span class="replay-event-tag"><span class="re-dot" style="background:var(--accent)"></span> клик</span>
+                                    <span class="replay-event-tag"><span class="re-dot" style="background:var(--amber)"></span> скролл</span>
+                                    <span class="replay-event-tag"><span class="re-dot" style="background:var(--rose)"></span> проблемный_клик</span>
+                                    <span class="replay-event-tag"><span class="re-dot" style="background:var(--green)"></span> ввод</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <!-- Panel 5: Privacy -->
+                    <div class="feature-panel" data-panel="privacy">
+                        <div class="feature-text">
+                            <div class="feat-icon">
+                                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                            </div>
+                            <h3>Приватность в приоритете</h3>
+                            <p>GDPR и CCPA из коробки. Трекинг без cookies, автоматическая маскировка PII, размещение в ЕС и СНГ.</p>
+                            <ul class="feature-bullets">
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Не требуется показ куки-баннеров</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Требования СНГ и ЕС к хранению данных</li>
+                                <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Сертифицировано по стандарту SOC Type II</li>
+                            </ul>
+                        </div>
+                        <div class="feature-visual">
+                            <div class="fv-toolbar"><span class="fv-dot"></span><span class="fv-dot"></span><span class="fv-dot"></span></div>
+                            <div class="fv-body">
+                                <div class="privacy-grid">
+                                    <div class="privacy-card">
+                                        <div class="pc-icon">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                                        </div>
+                                        <h4>Соответствие GDPR</h4>
+                                        <p>Соблюдение всех европейских норм в области защиты данных</p>
+                                    </div>
+                                    <div class="privacy-card">
+                                        <div class="pc-icon">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="15" y1="9" x2="9" y2="15"/><line x1="9" y1="9" x2="15" y2="15"/></svg>
+                                        </div>
+                                        <h4>Никаких cookie</h4>
+                                        <p>Отслеживание без файлов cookie — никаких надоедливых баннеров</p>
+                                    </div>
+                                    <div class="privacy-card">
+                                        <div class="pc-icon">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                                        </div>
+                                        <h4>SOC 2 Type II</h4>
+                                        <p>Сертификация безопасности корпоративного уровня</p>
+                                    </div>
+                                    <div class="privacy-card">
+                                        <div class="pc-icon">
+                                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                        </div>
+                                        <h4>Хостинг в ЕС и СНГ</h4>
+                                        <p>Хранение данных в Москве и Франкфурте</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section class="stats-strip">
+            <div class="container">
+                <div class="stats-grid">
+                    <div class="stat-item fade-up">
+                        <div class="stat-number" data-target="50" data-suffix="М+">0</div>
+                        <div class="stat-label">Событий регистрируется ежедневно</div>
+                    </div>
+                    <div class="stat-item fade-up">
+                        <div class="stat-number" data-target="99.9" data-suffix="%" data-decimal="1">0</div>
+                        <div class="stat-label">Бесперебойность SLA</div>
+                    </div>
+                    <div class="stat-item fade-up">
+                        <div class="stat-number" data-target="2400" data-suffix="+" data-comma="true">0</div>
+                        <div class="stat-label">Команд по всему миру</div>
+                    </div>
+                    <div class="stat-item fade-up">
+                        <div class="stat-number" data-target="50" data-prefix="<" data-suffix="мс">0</div>
+                        <div class="stat-label">Время ответа на запрос</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section class="section pricing-section" id="pricing">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <p class="section-label">Тарифы</p>
+                    <h2 class="section-title">Начните бесплатно. Расширяйтесь по мере роста</h2>
+                    <p class="section-desc">Не требуется банковская карта. Повышение или понижение уровня, а так же отмена подписки в любое время.</p>
+                </div>
+            
+                <div class="pricing-toggle-wrap fade-up">
+                    <span class="pricing-toggle-label active" id="monthlyLabel">Ежемесячно</span>
+                    <button class="pricing-toggle" id="pricingToggle" aria-label="Toggle pricing period"></button>
+                    <span class="pricing-toggle-label" id="annualLabel">Ежегодно</span>
+                    <span class="pricing-save">Экономия 30%</span>
+                </div>
+            
+                <div class="pricing-grid">
+                    <!-- Starter: FREE -->
+                    <div class="pricing-card fade-up">
+                        <div class="pricing-plan-name">Начинающий</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-value free-label" data-monthly="FREE" data-annual="FREE">Бесплатно</span>
+                        </div>
+                        <div class="pricing-period">Бесплатно навсегда</div>
+                        <div class="get-started gs-secondary">Активный план</div>
+                        <div class="pricing-divider"></div>
+                        <ul class="pricing-features">
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> До 10 тыс. событий в месяц</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> 1 проект</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Основные метрики аналитики</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Поддержка сообщества</li>
+                        </ul>
+                    </div>
+                
+                    <!-- Pro: $25 / $17.50 -->
+                    <div class="pricing-card featured fade-up">
+                        <span class="pricing-popular">Самый популярный</span>
+                        <div class="pricing-plan-name">Профессионал</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">₽</span>
+                            <span class="pricing-value" data-monthly="1999" data-annual="1399">1999</span>
+                        </div>
+                        <div class="pricing-period" data-monthly="в месяц" data-annual-total="16788">в месяц</div>
+                        <a href="#" class="btn btn-primary">Начать пробный период</a>
+                        <div class="pricing-divider"></div>
+                        <ul class="pricing-features">
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> До 1 млн. событий в месяц</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Безлимитное количество проектов</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Воспроизведение сессий</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Фича-флаги и A/B-тестирование</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Приоритетная поддержка</li>
+                        </ul>
+                    </div>
+                
+                    <!-- Scale: $120 / $84 -->
+                    <div class="pricing-card fade-up">
+                        <div class="pricing-plan-name">Масштаб</div>
+                        <div class="pricing-amount">
+                            <span class="pricing-currency">₽</span>
+                            <span class="pricing-value" data-monthly="8999" data-annual="6299">8999</span>
+                        </div>
+                        <div class="pricing-period" data-monthly="в месяц" data-annual-total="75558">в месяц</div>
+                        <a href="#footer" class="btn btn-secondary">Связаться с поддержкой</a>
+                        <div class="pricing-divider"></div>
+                        <ul class="pricing-features">
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Неограниченное количество событий</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> SSO и SAML</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Индивидуальные условия хранения данных</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Персональный CSM</li>
+                            <li><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg> Гарантия SLA</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section partners-section" id="partners">
+            <div class="container">
+                <div class="section-header fade-up">
+                    <p class="section-label">Партнёры</p>
+                    <h2 class="section-title">Единая экосистема для роста</h2>
+                    <p class="section-desc">Наши партнёры помогают расширять возможности платформы и находить новые решения для вашей команды.</p>
+
+                    <div class="partners-grid">
+                        <img src="./images/gzprm.png" alt="Сеть АЗС Газпром Нефть" class="partner-image" width="365px">
+                        <img src="./images/shrm.svg" alt="Международный аэропорт Шереметьево" class="partner-image" width="365px">
+                        <img src="./images/afl.svg" alt="Авиакомпания Аэрофлот Российские Авиалинии" class="partner-image" width="365px">
+                        <img src="./images/t-bnk.svg" alt="Т-Банк" class="partner-image" width="300px">
+                        <img src="./images/cherka-trova.jpg" alt="Бренд мужской классической одежды Черка Трова" class="partner-image" width="300px">
+                        <img src="./images/weissgauff.svg" alt="Инновационная бытовая техника Weissgauff" class="partner-image" width="365px">
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+        <section class="subscribe-section">
+            <div class="container">
+                <div class="subscribe-inner fade-up">
+                    <h2 class="section-title">Будьте в курсе</h2>
+                    <p class="section-desc">Новости о продукте, технические и аналитические материалы, никакого спама. Отказаться от подписки можно когда угодно.</p>
+
+                    <div id="subscribeFormState" class="subscribe-input-group">
+                        <input type="email" id="subEmail" placeholder="Ваш email">
+                        <button class="btn btn-primary" id="subBtn">Подписаться</button>
+                    </div>
+
+                    <div id="subscribeSuccessState" style="display: none; color: #22C55E; font-size: 16px; font-weight: 500; padding: 15px 0; text-align: center;">
+                        <span style="font-size: 20px; margin-right: 6px;">✓</span> Вы успешно подписались на рассылку!
+                    </div>
+
+                    <div class="subscribe-meta">
+                        <span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            6,200+ подписчиков
+                        </span>
+                        <span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Дайджест каждый месяц
+                        </span>
+                        <span>
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                            Отписка в любое время
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer" id="footer">
+            <div class="container">
+                <div class="footer-row-links">
+                    <a href="#features">Возможности</a>
+                    <span class="footer-link-dot"></span>
+                    <a href="#pricing">Тарифы</a>
+                    <span class="footer-link-dot"></span>
+                    <a href="#partners">Партнёры</a>
+                    <span class="footer-link-dot"></span>
+                    <a href="about.html">О нас</a>
+                </div>
+                <div class="footer-row-bottom">
+                    <p class="footer-copy">Все права защищены &copy; 2026 Quantix</p>
+                    <p class="footer-copy">Поддержка: +7 350 787-33-47</p>
+                    <div class="footer-right">
+                        <div class="footer-socials">
+                            <a href="#" aria-label="X" onclick="return false;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+                            </a>
+                            <a href="#" aria-label="GitHub" onclick="return false;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
+                            </a>
+                            <a href="#" aria-label="LinkedIn" onclick="return false;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            </a>
+                        </div>
+                        <span class="separator"></span>
+                        <div class="footer-legal">
+                            <a href="privacy.html">Политика конфиденциальности</a>
+                            <a href="terms.html">Условия использования</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    </footer>
+
+    <div class="modal-overlay" id="demoModal">
+        <div class="modal-window">
+            <button class="modal-close" id="closeModal">×</button>
+
+            <div id="modalFormState">
+                <h2 class="section-title" style="margin-bottom: 20px;">Попробуйте бесплатно</h2>
+                <div class="demo-form">
+                    <input type="text" id="demoName" placeholder="Ваше имя">
+                    <input type="email" id="demoEmail" placeholder="Ваша@компания.com">
+                    <input type="text" id="demoCompany" placeholder="Название компании">
+                    <select id="demoTeamSize">
+                        <option selected disabled>Размер команды</option>
+                        <option>Только я</option>
+                        <option>2–10 человек</option>
+                        <option>11–50 человек</option>
+                        <option>50+ человек</option>
+                    </select>
+                    <button class="btn btn-primary" id="submitDemoForm">Получить доступ</button>
+                </div>
+            </div>
+
+            <div id="modalSuccessState" style="display: none; text-align: center; padding: 30px 0;">
+                <div class="success-checkmark" style="font-size: 56px; color: #22C55E; margin-bottom: 20px; line-height: 1;">✓</div>
+                <p style="font-size: 16px; color: var(--text-primary); line-height: 1.6; font-weight: 500;">
+                    Благодарим за проявленный интерес!<br>
+                    <span style="color: var(--text-secondary); font-size: 14px; font-weight: 400;">Проверьте электронную почту.</span>
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

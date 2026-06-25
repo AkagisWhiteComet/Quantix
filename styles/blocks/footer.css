@@ -1,0 +1,196 @@
+.footer {
+    border-top: 1px solid var(--border-subtle);
+    padding: 0;
+}
+
+
+/* Row 1: Links */
+.footer-row-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+    padding: 28px 0;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.footer-row-links a {
+    font-size: 13px;
+    color: var(--text-muted);
+    transition: color 0.3s;
+    letter-spacing: -0.01em;
+}
+
+.footer-row-links a:hover {
+    color: var(--text-primary);
+}
+
+.footer-link-dot {
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    flex-shrink: 0;
+}
+
+
+/* Row 2: Copyright + socials */
+.footer-row-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 0 28px;
+}
+
+.footer-copy {
+    font-size: 12.5px;
+    color: var(--text-muted);
+}
+
+.footer-copy a {
+    color: var(--accent);
+    transition: color 0.3s;
+}
+
+.footer-copy a:hover {
+    color: var(--accent-light);
+}
+
+.footer-right {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-legal a {
+    font-size: 12.5px;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.footer-legal a:hover {
+    color: var(--text-primary);
+}
+
+.footer-right .separator {
+    width: 1px;
+    height: 16px;
+    background: var(--border-subtle);
+}
+
+.footer-socials {
+    display: flex;
+    gap: 4px;
+}
+
+.footer-socials a {
+    width: 34px;
+    height: 34px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    color: var(--text-muted);
+    transition: all 0.3s;
+}
+
+.footer-socials a:hover {
+    color: var(--text-primary);
+    background: rgba(255, 255, 255, 0.04);
+}
+
+
+
+/* ==========================================================================
+   АДАПТИВ ДЛЯ СЕКЦИИ FOOTER (Планшеты и Мобильные устройства)
+   ========================================================================== */
+
+/* На планшетах (до 992px) */
+@media (max-width: 992px) {
+    .footer-row-links {
+        gap: 24px; /* Чуть сужаем расстояние между главными ссылками */
+        padding: 24px 0;
+    }
+
+    .footer-right {
+        gap: 16px; /* Делаем компактнее блок соцсетей и легалок */
+    }
+}
+
+/* На смартфонах (до 768px) */
+@media (max-width: 768px) {
+    /* --- Первая строка: Ссылки --- */
+    .footer-row-links {
+        flex-direction: column; /* Выстраиваем ссылки вертикально */
+        gap: 16px;
+        padding: 32px 0 24px;
+        text-align: center;
+    }
+
+    /* Полностью скрываем декоративные точки-разделители, 
+       так как при вертикальном положении они ломают структуру */
+    .footer-link-dot {
+        display: none !important;
+    }
+
+    .footer-row-links a {
+        font-size: 14px; /* Немного увеличиваем для удобного тапа пальцем */
+        width: 100%;
+        display: block;
+        padding: 4px 0;
+    }
+
+    /* --- Вторая строка: Копирайт + Соцсети --- */
+    .footer-row-bottom {
+        flex-direction: column; /* Переводим в одну вертикальную колонку */
+        gap: 24px;
+        text-align: center;
+        padding: 24px 0 40px;
+    }
+
+    .footer-right {
+        flex-direction: column-reverse; /* Соцсети ставим выше юридических ссылок */
+        gap: 20px;
+        width: 100%;
+    }
+
+    /* Юридические ссылки (Privacy, Terms) */
+    .footer-legal {
+        flex-direction: column; /* Тоже в колонку */
+        gap: 12px;
+        width: 100%;
+    }
+
+    .footer-legal a {
+        font-size: 13px;
+        display: block;
+    }
+
+    /* Скрываем вертикальную палочку-разделитель между соцсетями и легалками */
+    .footer-right .separator {
+        display: none !important;
+    }
+
+    /* Иконки соцсетей */
+    .footer-socials {
+        justify-content: center;
+        gap: 12px; /* Увеличиваем расстояние между иконками, чтобы не промахиваться */
+    }
+
+    .footer-socials a {
+        width: 40px; /* Делаем область клика больше и удобнее */
+        height: 40px;
+        background: rgba(255, 255, 255, 0.02); /* Добавляем легкий бэкграунд для читаемости на мобилке */
+    }
+    
+    .footer-copy {
+        font-size: 13px;
+        order: 3; /* Спускаем копирайт в самый низ */
+    }
+}

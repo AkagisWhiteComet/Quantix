@@ -1,0 +1,309 @@
+.pricing-section {
+    background: linear-gradient(180deg,
+        var(--deep-space) 0%,
+        rgba(255, 107, 107, 0.02) 50%,
+        var(--deep-space) 100%);
+}
+
+.pricing-toggle-wrap {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-bottom: 56px;
+}
+
+.pricing-toggle-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color 0.3s;
+}
+
+.pricing-toggle-label.active { color: var(--text-primary); }
+
+.pricing-toggle {
+    position: relative;
+    width: 48px;
+    height: 26px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 100px;
+    cursor: pointer;
+    border: 1px solid var(--border-subtle);
+    overflow: hidden;
+}
+
+.pricing-toggle::after {
+    content: '';
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    background: var(--accent);
+    border-radius: 50%;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 0 12px var(--accent-glow);
+}
+
+.pricing-toggle.active::after {
+    transform: translateX(24px);
+}
+
+.pricing-toggle.annual::after { transform: translateX(22px); }
+
+.pricing-save {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--green);
+    background: rgba(34, 197, 94, 0.1);
+    padding: 3px 10px;
+    border-radius: var(--radius-pill);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+}
+
+.pricing-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: center;
+}
+
+.pricing-card {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 20px;
+    padding: 40px 32px;
+    position: relative;
+    transition: all 0.4s;
+}
+
+.pricing-card:hover { border-color: rgba(255,255,255,0.08); }
+
+.pricing-card.featured {
+    transform: scale(1.05);
+    border-color: var(--accent-border);
+    z-index: 2;
+    box-shadow: 0 0 80px rgba(255, 107, 107, 0.06),
+                0 24px 48px rgba(0,0,0,0.4);
+}
+
+.pricing-card.featured::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 20%;
+    right: 20%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.pricing-popular {
+    position: absolute;
+    top: -11px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 14px;
+    border-radius: var(--radius-pill);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.pricing-plan-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+}
+
+.pricing-amount {
+    display: flex;
+    align-items: flex-start;
+    gap: 2px;
+    margin-bottom: 4px;
+    min-height: 56px;
+}
+
+.pricing-currency {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+.pricing-value {
+    font-size: 52px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.pricing-value.free-label {
+    font-size: 44px;
+    letter-spacing: -0.03em;
+}
+
+.pricing-value.changing {
+    opacity: 0;
+    transform: translateY(-6px);
+}
+
+.pricing-period {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 28px;
+}
+
+.period-yearly {
+    color: var(--text-primary);
+}
+
+.pricing-features {
+    list-style: none;
+    margin-bottom: 32px;
+}
+
+.pricing-features li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    padding: 7px 0;
+}
+
+.pricing-features li svg { flex-shrink: 0; color: var(--accent); }
+
+.pricing-card .btn { width: 100%; }
+
+.pricing-divider {
+    height: 1px;
+    background: var(--border-subtle);
+    margin: 24px 0;
+}
+
+
+
+.get-started {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 22px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    border: none;
+    letter-spacing: -0.01em;
+}
+
+.gs-secondary {
+    background: rgba(255,255,255,0.05);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-subtle);
+}
+
+
+
+/* ==========================================================================
+   АДАПТИВ ДЛЯ СЕКЦИИ PRICING (Планшеты и Мобильные устройства)
+   ========================================================================== */
+
+/* На экранах до 992px (планшеты) */
+@media (max-width: 992px) {
+    .pricing-grid {
+        grid-template-columns: repeat(2, 1fr); /* На планшетах делаем 2 колонки вместо 3 */
+        gap: 24px;
+        align-items: stretch;
+    }
+
+    /* Если карточек 3, то выделенную или последнюю можно растянуть на всю ширину для баланса, 
+       либо оставить сетку как есть. Но для мобилок ниже мы всё равно схлопнем в 1 колонку. */
+    .pricing-card.featured {
+        transform: none !important; /* Убираем десктопное увеличение scale(1.04), чтобы не ломать соседние карточки */
+    }
+}
+
+/* На экранах до 768px (смартфоны) */
+@media (max-width: 768px) {
+    .pricing-section {
+        padding: 60px 0 !important; /* Корректируем вертикальные отступы секции */
+    }
+
+    .pricing-toggle-wrap {
+        margin-bottom: 40px; /* Чуть прижимаем переключатель к карточкам */
+        gap: 10px;
+    }
+
+    .pricing-toggle-label {
+        font-size: 13px; /* Слегка уменьшаем текст переключателя */
+    }
+
+    /* Перестраиваем сетку тарифов в одну аккуратную вертикальную колонку */
+    .pricing-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 400px; /* Ограничиваем максимальную ширину карточки, чтобы на смартфонах они не были слишком растянутыми */
+        margin: 0 auto; /* Центрируем всю колонку по оси X */
+        gap: 20px;
+    }
+
+    .pricing-card {
+        padding: 32px 24px !important;
+        transform: none !important; /* Полностью отключаем любые скейлы */
+        margin-top: 0 !important;   /* Убираем отрицательные марджины, если они были */
+        overflow: visible !important;
+    }
+
+    /* Убираем любые десктопные заигрывания со масштабом для популярного тарифа */
+    .pricing-card.featured {
+        transform: scale(1) !important;
+        border: 2px solid var(--accent) !important;
+    }
+
+    /* Делаем цену крупной, но адаптивной */
+    .pricing-value {
+        font-size: 44px !important;
+        line-height: 1.2 !important; /* Добавляем "воздуха", чтобы убрать скролл */
+        overflow: visible !important;
+    }
+
+    .pricing-card.featured .pricing-value {
+        /* Если внутри популярной карточки есть специфичные отступы, обнуляем */
+        margin-top: 0 !important;
+    }
+
+    .pricing-value.free-label {
+        font-size: 38px !important;
+    }
+
+    /* Кнопки выбора тарифа должны быть массивными на мобилках, чтобы по ним было легко тапать */
+    .pricing-card .btn {
+        width: 100% !important;
+        padding: 14px 20px !important;
+        font-size: 14px !important;
+    }
+}
+
+/* На совсем маленьких экранах (до 480px) */
+@media (max-width: 480px) {
+    .pricing-card {
+        padding: 28px 20px !important;
+    }
+
+    /* Уплотняем список преимуществ, чтобы карточка не была бесконечно длинной */
+    .pricing-features {
+        margin-bottom: 24px;
+    }
+
+    .pricing-features li {
+        font-size: 13px !important;
+        padding: 6px 0 !important;
+    }
+}

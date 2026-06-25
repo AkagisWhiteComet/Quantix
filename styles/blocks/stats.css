@@ -1,0 +1,85 @@
+.stats-strip {
+    padding: 80px 0;
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.stats-grid {
+    display: flex;
+    justify-content: space-between;
+}
+
+.stat-item { text-align: left; flex: 1; }
+
+.stat-item + .stat-item {
+    border-left: 1px solid var(--border-subtle);
+    padding-left: 40px;
+}
+
+.stat-number {
+    font-size: 48px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    margin-bottom: 6px;
+}
+
+.stat-label {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 500;
+}
+
+
+
+/* ==========================================================================
+   АДАПТИВ ДЛЯ СЕКЦИИ STATS (Планшеты и Мобильные устройства)
+   ========================================================================== */
+
+/* На экранах до 992px (планшеты) — разбиваем на сетку 2х2 */
+@media (max-width: 992px) {
+    .stats-strip {
+        padding: 60px 0 !important; /* Делаем вертикальные отступы секции компактнее */
+    }
+
+    .stats-grid {
+        display: grid !important;
+        grid-template-columns: repeat(2, 1fr); /* Переключаем флексы на грид 2х2 */
+        gap: 40px 24px;
+    }
+
+    .stat-item {
+        text-align: center; /* Центрируем текст для лучшего баланса в сетке */
+    }
+
+    /* Сбрасываем десктопные левые отступы и рамки, так как сетка перестроилась */
+    .stat-item + .stat-item {
+        border-left: none !important;
+        padding-left: 0 !important;
+    }
+}
+
+/* На экранах до 600px (смартфоны) — выстраиваем строго в одну колонку */
+@media (max-width: 600px) {
+    .stats-strip {
+        padding: 48px 0 !important;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr !important;
+        gap: 32px !important;
+    }
+
+    .stat-number {
+        font-size: 40px !important;
+        line-height: 1.2 !important; /* Увеличили с 1 до 1.2, чтобы дать шрифту "дышать" сверху и снизу */
+        overflow: visible !important; /* Запрещаем браузеру создавать внутренние скроллы */
+        margin-bottom: 4px;
+    }
+
+    .stat-label {
+        font-size: 12.5px !important;
+        max-width: 240px;
+        margin: 0 auto;
+    }
+}

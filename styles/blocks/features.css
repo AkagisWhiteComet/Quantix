@@ -1,0 +1,648 @@
+.features-section {
+    border-top: 1px solid var(--border-subtle);
+}
+
+.feature-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 4px;
+    margin-bottom: 56px;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-pill);
+    padding: 4px;
+    width: fit-content;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.feature-tab {
+    padding: 10px 24px;
+    border-radius: var(--radius-pill);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+}
+
+.feature-tab:hover {
+    color: var(--text-secondary);
+}
+
+.feature-tab.active {
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+}
+
+.feature-panels {
+    position: relative;
+    width: 100%;
+}
+
+.feature-panel {
+    display: none !important;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: center;
+    animation: panelIn 0.45s ease forwards;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.feature-panel.active {
+    display: grid !important;
+    opacity: 1;
+}
+
+@keyframes panelIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.feature-text { max-width: 440px; }
+
+.feature-text .feat-icon {
+    width: 48px;
+    height: 48px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(255, 107, 107, 0.10);
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    color: var(--accent);
+}
+
+.feature-text h3 {
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 14px;
+    line-height: 1.15;
+}
+
+.feature-text p {
+    font-size: 15px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+    margin-bottom: 28px;
+}
+
+.feature-bullets {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.feature-bullets li {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+}
+
+.feature-bullets li svg { color: var(--accent); flex-shrink: 0; }
+
+
+
+/* Feature panel embedded UIs */
+.feature-visual {
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    position: relative;
+}
+
+.fv-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 16px;
+    border-bottom: 1px solid var(--border-subtle);
+    background: rgba(255,255,255,0.02);
+}
+
+.fv-dot { width: 8px; height: 8px; border-radius: 50%; }
+.fv-dot:nth-child(1) { background: var(--rose); opacity: 0.6; }
+.fv-dot:nth-child(2) { background: var(--amber); opacity: 0.6; }
+.fv-dot:nth-child(3) { background: var(--green); opacity: 0.6; }
+
+.fv-body { padding: 24px; }
+
+
+/* — Panel 1: Dashboard mini-UI — */
+.dash-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.dash-metric {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 14px;
+}
+
+.dash-metric .dm-label {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 6px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.dash-metric .dm-val {
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    margin-bottom: 4px;
+}
+
+.dash-metric .dm-change {
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.dm-change.up { color: var(--green); }
+.dm-change.down { color: var(--rose); }
+
+.dash-chart-area {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 16px;
+    height: 140px;
+    position: relative;
+}
+
+.dash-chart-area .dca-title {
+    font-size: 10.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+}
+
+.dash-chart-area svg { width: 100%; height: 80px; }
+
+
+/* — Panel 2: Funnel visual — */
+.funnel-stages {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.funnel-stage {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 14px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+}
+
+.funnel-bar-wrap { flex: 1; }
+
+.funnel-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.funnel-bar-label span:first-child { color: var(--text-secondary); }
+.funnel-bar-label span:last-child { font-family: 'JetBrains Mono', monospace; color: var(--text-muted); font-size: 10.5px; }
+
+.funnel-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.funnel-fill {
+    height: 100%;
+    border-radius: 6px;
+    background: var(--accent);
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.funnel-fill.green { background: var(--green); }
+.funnel-fill.amber { background: var(--amber); }
+
+.funnel-drop {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--rose);
+    font-family: 'JetBrains Mono', monospace;
+    width: 44px;
+    text-align: right;
+    flex-shrink: 0;
+}
+
+
+/* — Panel 3: Code snippet — */
+.code-block {
+    background: var(--deep-space);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 20px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: var(--text-secondary);
+    overflow-x: auto;
+}
+
+.code-block .c-key { color: var(--accent-light); }
+.code-block .c-str { color: var(--green); }
+.code-block .c-fn { color: var(--amber); }
+.code-block .c-comment { color: var(--text-muted); }
+.code-block .c-num { color: var(--rose); }
+
+.code-output {
+    margin-top: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 14px 16px;
+}
+
+.code-output .co-label {
+    font-size: 9.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-family: 'JetBrains Mono', monospace;
+    margin-bottom: 8px;
+}
+
+.code-output .co-result {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--green);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.co-result .pulse-ring {
+    width: 8px;
+    height: 8px;
+    background: var(--green);
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(34,197,94,0.5);
+}
+
+
+/* — Panel 4: Session replay — */
+.replay-ui {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+}
+
+.replay-header {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.replay-header .rh-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.replay-header .rh-left .live-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--rose);
+    border-radius: 50%;
+    box-shadow: 0 0 6px rgba(244,63,94,0.5);
+    animation: dotPulse 1.5s ease-in-out infinite;
+}
+
+.replay-header .rh-time {
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.replay-viewport {
+    padding: 20px;
+    min-height: 160px;
+    position: relative;
+}
+
+/* Fake mini-page inside replay */
+.replay-page {
+    background: #28282f;
+    border-radius: 6px;
+    padding: 14px;
+    border: 1px solid var(--border-subtle);
+}
+
+.rp-nav {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    margin-bottom: 12px;
+    width: 60%;
+}
+
+.rp-hero-block {
+    height: 10px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    margin-bottom: 6px;
+    width: 80%;
+}
+
+.rp-hero-block:nth-child(3) { width: 50%; margin-bottom: 12px; }
+
+.rp-btn-block {
+    display: inline-block;
+    height: 8px;
+    width: 48px;
+    background: var(--accent);
+    opacity: 0.6;
+    border-radius: 4px;
+    margin-bottom: 16px;
+}
+
+.rp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.rp-card {
+    height: 28px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 4px;
+    border: 1px solid var(--border-subtle);
+}
+
+/* Cursor animation */
+.replay-cursor {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-left: 2px solid var(--accent);
+    border-top: 2px solid var(--accent);
+    transform: rotate(-45deg);
+    filter: drop-shadow(0 0 6px rgba(255,107,107,0.4));
+    animation: cursorMove 4s ease-in-out infinite;
+}
+
+@keyframes cursorMove {
+    0% { top: 60px; left: 40px; }
+    25% { top: 80px; left: 140px; }
+    50% { top: 110px; left: 100px; }
+    75% { top: 70px; left: 180px; }
+    100% { top: 60px; left: 40px; }
+}
+
+.replay-timeline {
+    padding: 10px 14px;
+    border-top: 1px solid var(--border-subtle);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.replay-timeline .rt-play {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.rt-track {
+    flex: 1;
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.rt-progress {
+    height: 100%;
+    width: 45%;
+    background: var(--accent);
+    border-radius: 3px;
+}
+
+.replay-events {
+    margin-top: 12px;
+    display: flex;
+    gap: 8px;
+}
+
+.replay-event-tag {
+    padding: 4px 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-xs);
+    font-size: 10px;
+    color: var(--text-muted);
+    font-family: 'JetBrains Mono', monospace;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.replay-event-tag .re-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+}
+
+
+/* — Panel 5: Privacy — */
+.privacy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.privacy-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-sm);
+    padding: 18px;
+}
+
+.privacy-card .pc-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    background: rgba(34,197,94,0.1);
+    border: 1px solid rgba(34,197,94,0.15);
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+    color: var(--green);
+}
+
+.privacy-card h4 {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+}
+
+.privacy-card p {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.55;
+}
+
+
+
+/* ==========================================================================
+   АДАПТИВ ДЛЯ СЕКЦИИ FEATURES (Планшеты и Мобильные устройства)
+   ========================================================================== */
+
+/* На экранах меньше ноутбучных (до 992px) перестраиваем сетку панелей */
+@media (max-width: 992px) {
+    .feature-panel {
+        grid-template-columns: 1fr !important; /* Сбрасываем двухколоночный десктопный грид */
+        display: flex;
+        flex-direction: column !important;
+        gap: 40px !important;
+    }
+
+    /* Гарантируем, что текст всегда будет идти первым, а визуальный дашборд — вторым */
+    .feature-content {
+        order: 1;
+        text-align: center; /* Центрируем заголовки для лучшего визуала на планшетах */
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    .feature-visual,
+    .feature-mockup,
+    .dashboard-mockup {
+        order: 2;
+        width: 100% !important;
+    }
+}
+
+/* На мобильных экранах (до 768px) чиним табы и внутренние микро-сетки */
+@media (max-width: 768px) {
+    .features-section {
+        padding: 60px 0 !important; /* Уменьшаем гигантские десктопные отступы */
+    }
+
+    .feature-panel.active {
+        display: flex !important;
+        flex-direction: column;
+    }
+
+    .feature-tabs {
+        display: flex !important;
+        flex-direction: row !important;
+        overflow-x: auto !important;
+        
+        /* 1. Сбрасываем все лишние ширины и марджины */
+        width: 100% !important;
+        margin: 0 !important;
+        
+        /* 2. Используем 'scroll-padding', чтобы скролл не обрезал табы */
+        scroll-padding-left: 16px;
+        
+        /* 3. ОЧЕНЬ ВАЖНО: паддинги ставим через padding, 
+           но выключаем их влияние на ширину через box-sizing */
+        padding: 6px 16px !important;
+        box-sizing: border-box !important;
+        
+        /* 4. Отключаем скроллбар */
+        scrollbar-width: none !important;
+    }
+
+    .feature-tabs::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    .feature-tabs::before, 
+    .feature-tabs::after {
+        content: none !important;
+    }
+
+    /* Скрываем скроллбар для Chrome, Safari и Opera */
+    .feature-tabs::-webkit-scrollbar {
+        display: none !important;
+    }
+
+    /* Сами кнопки табов делаем жесткими, чтобы они не сжимались */
+    .feature-tab {
+        flex-shrink: 0 !important;
+        padding: 10px 20px !important;
+        font-size: 14px !important;
+    }
+
+    /* Выстраиваем внутренние сетки демонстрационных дашбордов в один ряд.
+       Сюда входят метрики, сетка приватности и любые другие внутренние сетки.
+    */
+    .dash-metrics, 
+    .privacy-grid,
+    .analytics-grid,
+    .features-grid {
+        grid-template-columns: 1fr !important;
+        gap: 16px !important;
+    }
+
+    /* Предотвращаем горизонтальный скролл всей страницы из-за вылетающих элементов интерфейса */
+    .feature-visual {
+        overflow: hidden;
+        border-radius: 16px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.02); /* Легкая подложка под мобильный скриншот */
+        border: 1px solid var(--border-subtle);
+    }
+}
+
+/* Совсем мелкие телефоны (до 480px) */
+@media (max-width: 480px) {
+    .feature-tab {
+        padding: 8px 16px !important;
+        font-size: 13px !important;
+    }
+    
+    /* Если внутри дашбордов есть теги событий (например, в Panel 4/5), делаем их компактнее */
+    .replay-events {
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .feature-visual {
+        display: none;
+    }
+}

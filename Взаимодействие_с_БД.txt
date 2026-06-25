@@ -1,0 +1,16 @@
+Просмотр заявок на пробный период:
+console.table(JSON.parse(localStorage.getItem('quantix_demo_requests')));
+
+Просмотр подписчиков на рассылку:
+console.table(JSON.parse(localStorage.getItem('quantix_subscribers')));
+
+
+
+Удаление заявок:
+localStorage.removeItem('quantix_demo_requests');
+
+Удаление подписчиков:
+localStorage.removeItem('quantix_subscribers');
+
+Удаление всего:
+localStorage.clear();

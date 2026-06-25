@@ -1,0 +1,81 @@
+.partners-section {
+    border-top: 1px solid var(--border-subtle);
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.partners-grid {
+    margin-top: 64px;
+
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    align-items: center;
+    justify-items: center;
+}
+
+.partners-image {
+    /* Добавь это, чтобы браузер знал, что элемент будет меняться, и не «дергал» его */
+    will-change: transform, opacity;
+    /* Убери scale(1.05) из анимации появления */
+    transition: opacity 0.6s ease-in; 
+}
+
+
+
+/* ==========================================================================
+   АДАПТИВ ДЛЯ СЕКЦИИ PARTNERS (Планшеты и Мобильные устройства)
+   ========================================================================== */
+
+/* На планшетах (до 992px) */
+@media (max-width: 992px) {
+    .partners-grid {
+        margin-top: 48px; /* Немного уменьшаем верхний отступ от заголовка */
+        grid-template-columns: repeat(3, 1fr); /* Пока оставляем 3 колонки, но оптимизируем отступы */
+        gap: 16px;
+    }
+}
+
+/* На смартфонах (до 768px) */
+@media (max-width: 768px) {
+    .partners-section {
+        padding: 50px 0 !important; /* Делаем секцию компактнее по высоте */
+    }
+
+    .partners-grid {
+        margin-top: 36px;
+        /* Перестраиваем сетку: вместо 3 колонок делаем 2, чтобы логотипы не сжимались в кашу */
+        grid-template-columns: repeat(2, 1fr) !important; 
+        gap: 12px !important;
+    }
+
+    /* Делаем сами элементы (карточки с логотипами) более адаптивными */
+    .partners-grid > * {
+        padding: 20px 16px !important; /* Слегка ужимаем внутренние паддинги */
+        min-height: 70px; /* Гарантируем аккуратную одинаковую высоту */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Если внутри используются SVG или картинки логотипов, ограничиваем их, 
+       чтобы они не взрывали сетку */
+    .partners-grid img,
+    .partners-grid svg {
+        max-width: 85% !important;
+        height: auto !important;
+        max-height: 32px !important; /* Ограничиваем по высоте, чтобы логотипы были визуально в одной пропорции */
+        object-fit: contain;
+    }
+}
+
+/* На совсем маленьких экранах (до 480px) */
+@media (max-width: 480px) {
+    .partners-grid {
+        /* Если логотипов много или они длинные, на микро-экранах можно выстроить их строго в 1 колонку. 
+           Если они компактные, можно оставить repeat(2, 1fr). Давай бахнем 1 колонку для идеальной читаемости */
+        grid-template-columns: 1fr !important;
+        gap: 10px !important;
+        max-width: 280px; /* Чтобы карточки на весь экран не растягивались сосисками */
+        margin: 32px auto 0;
+    }
+}

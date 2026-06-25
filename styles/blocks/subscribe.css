@@ -1,0 +1,107 @@
+.subscribe-section {
+    padding: 100px 0 120px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.subscribe-section::before {
+    content: '';
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse at center,
+        rgba(255, 107, 107, 0.06) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.subscribe-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.035) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at 50% 50%, black 20%, transparent 70%);
+    pointer-events: none;
+}
+
+.subscribe-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.subscribe-inner .section-title {
+    font-size: clamp(24px, 3.5vw, 36px);
+    margin-bottom: 12px;
+}
+
+.subscribe-inner .section-desc {
+    max-width: 380px;
+    margin: 0 auto 32px;
+    font-size: 15px;
+}
+
+.subscribe-input-group {
+    display: flex;
+    gap: 0;
+    background: var(--surface-1);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius);
+    padding: 5px;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.subscribe-input-group:focus-within {
+    border-color: var(--accent-border);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.subscribe-input-group input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    padding: 14px 18px;
+    font-family: inherit;
+    font-size: 15px;
+    color: var(--text-primary);
+    outline: none;
+    min-width: 0;
+}
+
+.subscribe-input-group input::placeholder {
+    color: var(--text-muted);
+}
+
+.subscribe-input-group .btn {
+    border-radius: 12px;
+    padding: 12px 28px;
+}
+
+.subscribe-meta {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.subscribe-meta span {
+    font-size: 12px;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.subscribe-meta svg {
+    color: var(--accent);
+    flex-shrink: 0;
+}
